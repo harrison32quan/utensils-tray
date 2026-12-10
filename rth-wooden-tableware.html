@@ -3,106 +3,601 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f2ec">
-<title>RTH — Kitchen Utensils</title>
+<title>RTH | Wooden Tableware</title>
+
 <style>
-:root{--ink:#252923;--muted:#73786f;--cream:#f5f2ec;--paper:#fffefa;--sage:#66745f;--sage-dark:#4d5b47;--line:#e7e3da;--clay:#c77d5b;--shadow:0 18px 50px rgba(36,40,32,.10)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}.announcement{background:var(--sage-dark);color:#fff;text-align:center;padding:10px 16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}.header{position:sticky;top:0;z-index:20;background:rgba(245,242,236,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{max-width:1200px;margin:auto;height:78px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:-1.2px;text-decoration:none;color:var(--ink);white-space:nowrap}.logo span{color:var(--sage)}.navlinks{display:flex;gap:30px}.navlinks a{font-size:13px;text-decoration:none;color:#555b52}.navlinks a:hover{color:var(--clay)}.nav-actions{display:flex;align-items:center;gap:12px}.icon-btn{border:0;background:transparent;color:var(--ink);padding:9px 10px;border-radius:50px;font-size:13px}.icon-btn:hover{background:#eae6dd}.cart-button{border:1px solid var(--line);border-radius:30px;padding:10px 15px;background:var(--paper);font-size:12px}.cart-count{display:inline-grid;place-items:center;background:var(--sage);color:white;border-radius:50%;width:19px;height:19px;margin-left:6px;font-size:10px}
-.hero{max-width:1200px;margin:28px auto 74px;padding:0 26px}.hero-inner{min-height:510px;border-radius:8px;overflow:hidden;position:relative;background:linear-gradient(90deg,rgba(30,37,29,.70),rgba(30,37,29,.10)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center}.hero-copy{color:#fff;max-width:560px;padding:65px}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}.hero h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,72px);font-weight:400;line-height:1.02;letter-spacing:-2px;margin:20px 0}.hero p{font-size:15px;line-height:1.8;color:rgba(255,255,255,.88);max-width:390px}.primary-btn{display:inline-block;background:var(--sage-dark);color:white;border:0;border-radius:2px;padding:15px 23px;text-decoration:none;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:18px;transition:.2s}.primary-btn:hover{background:#394536;transform:translateY(-2px)}.hero .primary-btn{background:#fff;color:var(--ink)}
-.section{max-width:1200px;margin:0 auto 90px;padding:0 26px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.section-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);font-weight:700}.section h2{font-family:Georgia,serif;font-size:38px;font-weight:400;letter-spacing:-1px;margin:8px 0 0}.section-sub{color:var(--muted);font-size:13px;line-height:1.6}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.category{height:230px;position:relative;overflow:hidden;border-radius:4px;text-decoration:none;color:white;background:#ddd}.category img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.category:hover img{transform:scale(1.05)}.category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.5),transparent 65%)}.category span{position:absolute;z-index:1;bottom:20px;left:20px;font-family:Georgia,serif;font-size:25px}
-.shop-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:28px 0 20px}.filters{display:flex;flex-wrap:wrap;gap:8px}.filter{border:1px solid var(--line);background:transparent;padding:9px 14px;border-radius:30px;font-size:11px;color:#555b52}.filter.active,.filter:hover{background:var(--sage-dark);color:white;border-color:var(--sage-dark)}.search-sort{display:flex;gap:10px}.search{width:190px;border:1px solid var(--line);background:var(--paper);padding:10px 12px;font-size:12px;outline:none}.sort{border:1px solid var(--line);background:var(--paper);padding:10px;font-size:12px;color:var(--ink)}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 17px}.product-card{min-width:0}.product-image{height:260px;position:relative;overflow:hidden;background:#e8e3d9}.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .45s}.product-card:hover .product-image img{transform:scale(1.045)}.tag{position:absolute;top:12px;left:12px;background:rgba(255,254,250,.92);padding:6px 9px;font-size:9px;letter-spacing:.1em;text-transform:uppercase}.quick-add{position:absolute;left:12px;right:12px;bottom:12px;border:0;background:rgba(255,254,250,.95);padding:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateY(7px);transition:.2s}.product-card:hover .quick-add,.quick-add:focus{opacity:1;transform:translateY(0)}.product-info{padding:13px 2px}.product-name{font-family:Georgia,serif;font-size:18px;margin:0 0 5px}.product-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}.price{color:var(--ink);font-weight:600}.empty{grid-column:1/-1;padding:45px;text-align:center;color:var(--muted);background:var(--paper)}
-.story{display:grid;grid-template-columns:1fr 1fr;background:#e9e5db;min-height:370px}.story img{width:100%;height:100%;min-height:370px;object-fit:cover}.story-copy{padding:55px;display:flex;flex-direction:column;justify-content:center}.story-copy h2{font-family:Georgia,serif;font-size:42px;font-weight:400;line-height:1.1;margin:14px 0}.story-copy p{font-size:13px;color:#64695f;line-height:1.9;max-width:420px}
-.newsletter{background:#e5e8df;padding:65px 24px;text-align:center}.newsletter h2{font-family:Georgia,serif;font-size:36px;font-weight:400;margin:8px 0}.newsletter p{font-size:13px;color:var(--muted)}.newsletter form{display:flex;max-width:420px;margin:22px auto 0}.newsletter input{flex:1;min-width:0;border:1px solid #d2d8cc;background:rgba(255,255,255,.65);padding:14px;font-size:12px;outline:none}.newsletter button{border:0;background:var(--sage-dark);color:white;padding:0 19px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
-footer{background:#30382f;color:#f5f2ec;padding:48px 26px 25px}.footer-inner{max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:35px;flex-wrap:wrap}.footer-brand{max-width:300px}.footer-brand .logo{color:#fff}.footer-brand p{font-size:12px;line-height:1.8;color:#c1c8bc}.footer-links{display:flex;gap:60px}.footer-links div{display:grid;gap:12px;align-content:start}.footer-links strong{font-size:10px;letter-spacing:.15em;text-transform:uppercase}.footer-links a{font-size:12px;color:#c1c8bc;text-decoration:none}.copyright{max-width:1150px;margin:38px auto 0;padding-top:18px;border-top:1px solid #566052;color:#aeb7a9;font-size:10px}
-.overlay{position:fixed;inset:0;background:rgba(20,24,20,.38);z-index:40;opacity:0;pointer-events:none;transition:.25s}.overlay.open{opacity:1;pointer-events:auto}.cart-drawer{position:fixed;z-index:41;right:0;top:0;height:100%;width:min(420px,100%);background:var(--paper);padding:25px;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}.cart-drawer.open{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:17px}.drawer-head h3{font-family:Georgia,serif;font-size:27px;font-weight:400;margin:0}.close{border:0;background:transparent;font-size:25px}.cart-items{overflow:auto;flex:1}.cart-item{display:grid;grid-template-columns:76px 1fr auto;gap:13px;padding:17px 0;border-bottom:1px solid var(--line);align-items:center}.cart-item img{width:76px;height:82px;object-fit:cover}.cart-item h4{font-family:Georgia,serif;font-size:16px;font-weight:400;margin:0 0 5px}.cart-item small{color:var(--muted)}.qty{display:flex;align-items:center;gap:9px;margin-top:8px}.qty button{width:23px;height:23px;border:1px solid var(--line);background:white}.remove{border:0;background:none;color:var(--muted);font-size:11px;text-decoration:underline;margin-top:6px}.cart-bottom{border-top:1px solid var(--line);padding-top:18px}.subtotal{display:flex;justify-content:space-between;font-size:14px}.cart-note{font-size:11px;color:var(--muted);line-height:1.5}.checkout{width:100%;margin-top:12px}.cart-empty{text-align:center;color:var(--muted);padding:55px 10px;font-size:13px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#30382f;color:white;padding:13px 19px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:60}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:850px){.navlinks{gap:14px}.categories,.products{grid-template-columns:repeat(2,1fr)}.hero-inner{min-height:440px}.hero-copy{padding:38px}.story-copy{padding:35px}.product-image{height:240px}}
-@media(max-width:600px){.nav{height:66px;padding:0 16px}.logo{font-size:21px}.navlinks{display:none}.hero{padding:0 14px;margin:16px auto 55px}.hero-inner{min-height:470px;background-position:60% center}.hero-copy{padding:28px}.section{padding:0 16px;margin-bottom:65px}.section h2{font-size:32px}.section-head{align-items:start;flex-direction:column}.categories{gap:10px}.category{height:165px}.category span{left:12px;bottom:13px;font-size:20px}.shop-toolbar{align-items:stretch;flex-direction:column}.search-sort{width:100%}.search{flex:1;width:auto}.products{gap:22px 10px}.product-image{height:190px}.quick-add{opacity:1;transform:none;left:7px;right:7px;bottom:7px;padding:10px;font-size:9px}.product-name{font-size:16px}.product-meta{font-size:11px}.story{grid-template-columns:1fr}.story img{min-height:240px;height:240px}.story-copy{padding:32px 25px}.story-copy h2{font-size:35px}.footer-links{gap:30px}.footer-inner{display:grid}.newsletter h2{font-size:30px}}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f5ef;
+    color: #292820;
+}
+
+header {
+    background: #fff;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e8e4dc;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin: 0 12px;
+    font-size: 14px;
+}
+
+.cart-button {
+    background: #333b2d;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 480px;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.05)),
+    url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1600&q=85")
+    center/cover;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 7vw, 75px);
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 430px;
+}
+
+.shop-button {
+    display: inline-block;
+    margin-top: 25px;
+    background: white;
+    color: #333;
+    text-decoration: none;
+    padding: 15px 25px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.section {
+    padding: 75px 7%;
+}
+
+.section h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.category {
+    background: #e7e0d4;
+    padding: 30px 10px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 19px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.product {
+    background: white;
+    padding-bottom: 18px;
+    text-align: center;
+}
+
+.product img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.product h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 19px;
+    margin: 15px 5px 8px;
+}
+
+.product p {
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.product button {
+    background: #394333;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.product button:hover {
+    background: #65745b;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.filters button {
+    background: transparent;
+    border: 1px solid #aaa;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.filters button.active {
+    background: #394333;
+    color: white;
+}
+
+.search {
+    padding: 12px;
+    width: 100%;
+    max-width: 300px;
+    border: 1px solid #ccc;
+    margin-top: 20px;
+}
+
+.tray-feature {
+    background: #e8e3d9;
+    padding: 45px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.tray-feature img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.tray-feature h2 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.tray-feature p {
+    color: #65645c;
+    line-height: 1.8;
+}
+
+footer {
+    background: #30382f;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+footer p {
+    margin-top: 12px;
+    color: #c5c8bf;
+    font-size: 13px;
+}
+
+.cart-panel {
+    display: none;
+    position: fixed;
+    z-index: 20;
+    top: 0;
+    right: 0;
+    width: min(400px, 100%);
+    height: 100%;
+    background: white;
+    padding: 25px;
+    overflow-y: auto;
+    box-shadow: -5px 0 25px #0002;
+}
+
+.cart-panel.open {
+    display: block;
+}
+
+.cart-panel h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.close {
+    float: right;
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-item button {
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+.cart-total {
+    margin-top: 25px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.checkout {
+    margin-top: 20px;
+    width: 100%;
+    background: #394333;
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+}
+
+@media(max-width:800px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tray-feature {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        display: none;
+    }
+}
+
+@media(max-width:450px) {
+    .products {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .product img {
+        height: 155px;
+    }
+
+    .section {
+        padding: 50px 5%;
+    }
+
+    .hero {
+        min-height: 400px;
+    }
+}
 </style>
 </head>
+
 <body>
-<div class="announcement">RTH KITCHEN · Wooden tableware for everyday living</div>
-<header class="header">
-  <nav class="nav">
-    <a class="logo" href="#">RTH</a>
-    <div class="navlinks"><a href="#shop">Shop all</a><a href="#categories">Collections</a><a href="#story">Our story</a></div>
-    <div class="nav-actions"><button class="icon-btn" id="searchFocus" aria-label="Focus search">⌕</button><button class="cart-button" id="openCart">Bag <span class="cart-count" id="cartCount">0</span></button></div>
-  </nav>
+
+<header>
+    <div class="logo">RTH.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <button class="cart-button" onclick="toggleCart()">
+        BAG (<span id="cartCount">0</span>)
+    </button>
 </header>
-<main>
-<section class="hero">
-  <div class="hero-inner"><div class="hero-copy"><div class="eyebrow">Wooden essentials. Beautifully served.</div><h1>A natural touch<br>for every table.</h1><p>Discover our collection of wooden forks, knives, spoons, and the perfect tray to keep them together.</p><a class="primary-btn" href="#shop">Shop wooden tableware</a></div></div>
+
+<section class="hero" id="home">
+    <div>
+        <h1>Natural wood.<br>Everyday beauty.</h1>
+        <p>
+            Discover RTH's collection of beautifully simple
+            wooden forks, knives, spoons and utensil trays.
+        </p>
+        <a href="#shop" class="shop-button">SHOP RTH</a>
+    </div>
 </section>
-<section class="section" id="categories">
-  <div class="section-head"><div><div class="section-kicker">Explore the collection</div><h2>The collection</h2></div><p class="section-sub">Wooden essentials for every table.</p></div>
-  <div class="categories">
-    <a class="category" href="#shop" data-category="Forks"><img src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=700&q=80" alt="Wooden forks"><span>Wooden forks</span></a>
-    <a class="category" href="#shop" data-category="Knives"><img src="https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=700&q=80" alt="Wooden table knives"><span>Wooden knives</span></a>
-    <a class="category" href="#shop" data-category="Spoons"><img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=700&q=80" alt="Wooden spoons"><span>Wooden spoons</span></a>
-    <a class="category" href="#shop" data-category="Trays"><img src="https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=700&q=80" alt="Wooden utensil tray"><span>Utensil trays</span></a>
-  </div>
+
+<section class="section" id="collections">
+    <h2>Our Collection</h2>
+    <p class="subtitle">Simple wooden essentials for every table.</p>
+
+    <div class="categories">
+        <div class="category">Wooden Forks</div>
+        <div class="category">Wooden Knives</div>
+        <div class="category">Wooden Spoons</div>
+        <div class="category">Utensil Trays</div>
+    </div>
 </section>
+
 <section class="section" id="shop">
-  <div class="section-head"><div><div class="section-kicker">Made for everyday tables</div><h2>Shop RTH</h2></div><p class="section-sub">Simple wooden tableware, thoughtfully made for everyday meals.</p></div>
-  <div class="shop-toolbar">
-    <div class="filters" id="filters"><button class="filter active" data-filter="All">All pieces</button><button class="filter" data-filter="Forks">Forks</button><button class="filter" data-filter="Knives">Knives</button><button class="filter" data-filter="Spoons">Spoons</button><button class="filter" data-filter="Trays">Utensil trays</button></div>
-    <div class="search-sort"><input class="search" id="searchInput" type="search" placeholder="Search wooden tableware…" aria-label="Search products"><select class="sort" id="sortSelect" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A–Z</option></select></div>
-  </div>
-  <div class="products" id="products"></div>
+    <h2>Shop RTH</h2>
+    <p class="subtitle">Find your everyday wooden tableware.</p>
+
+    <div class="filters">
+        <button class="active" onclick="filterProducts('All',this)">All</button>
+        <button onclick="filterProducts('Forks',this)">Forks</button>
+        <button onclick="filterProducts('Knives',this)">Knives</button>
+        <button onclick="filterProducts('Spoons',this)">Spoons</button>
+        <button onclick="filterProducts('Trays',this)">Utensil Trays</button>
+    </div>
+
+    <input
+        class="search"
+        id="search"
+        placeholder="Search products..."
+        oninput="renderProducts()"
+    >
+
+    <div class="products" id="products"></div>
 </section>
-<section class="section" id="story">
-  <div class="story"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85" alt="Sunlit, thoughtfully styled home"><div class="story-copy"><div class="section-kicker">Made for the way you cook</div><h2>Bring a little nature<br>to the table.</h2><p>RTH keeps tableware simple: wooden forks, knives, and spoons, along with a matching utensil tray to keep everything neatly together.</p><a class="primary-btn" href="#shop" style="align-self:flex-start">Shop the collection</a></div></div>
+
+<section class="section" id="about">
+    <div class="tray-feature">
+        <div>
+            <h2>The RTH Utensil Tray</h2>
+            <p>
+                Keep your wooden cutlery organized with the
+                RTH utensil tray. A simple, natural addition
+                to your kitchen and dining table.
+            </p>
+            <a href="#shop" class="shop-button"
+               style="background:#394333;color:white">
+                EXPLORE RTH
+            </a>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=900&q=80"
+          alt="Wooden utensil tray"
+        >
+    </div>
 </section>
-<section class="newsletter"><div class="section-kicker">Stay in the loop</div><h2>Get the latest from RTH.</h2><p>Hear about new wooden tableware, product updates, and special offers.</p><form id="newsletterForm"><input type="email" placeholder="Your email address" required aria-label="Your email address"><button type="submit">Sign me up</button></form></section>
-</main>
-<footer><div class="footer-inner"><div class="footer-brand"><a class="logo" href="#">RTH</a><p>Beautifully simple wooden forks, knives, spoons, and matching utensil trays.</p></div><div class="footer-links"><div><strong>Explore</strong><a href="#shop">Shop all</a><a href="#categories">Collections</a><a href="#story">Our story</a></div><div><strong>Help</strong><a href="#footer" onclick="demoInfo('Shipping information')">Shipping</a><a href="#footer" onclick="demoInfo('Returns information')">Returns</a><a href="mailto:hello@example.com">Contact</a></div></div></div><div class="copyright">© 2026 RTH. Demo storefront — replace with your own store details.</div></footer>
-<div class="overlay" id="overlay"></div>
-<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-modal="true" role="dialog">
-  <div class="drawer-head"><h3>Your bag</h3><button class="close" id="closeCart" aria-label="Close bag">×</button></div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><p class="cart-note">Shipping and taxes are calculated at checkout. This is a front-end demo; checkout does not process payments.</p><button class="primary-btn checkout" id="checkout">Continue to checkout</button></div>
-</aside>
-<div class="toast" id="toast" role="status"></div>
+
+<footer>
+    <div class="logo">RTH.</div>
+    <p>Wooden tableware made for everyday living.</p>
+    <p>© 2026 RTH. All rights reserved.</p>
+</footer>
+
+<div class="cart-panel" id="cart">
+    <button class="close" onclick="toggleCart()">×</button>
+    <h2>Your Shopping Bag</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+        Total: $<span id="total">0.00</span>
+    </div>
+
+    <button class="checkout" onclick="checkout()">
+        CHECKOUT
+    </button>
+</div>
+
 <script>
 const products = [
- {id:1,name:"Wooden Fork Set",category:"Forks",price:18,tag:"Bestseller",image:"https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=700&q=80",alt:"Natural wooden forks"},
- {id:2,name:"Classic Wooden Knife Set",category:"Knives",price:20,tag:"",image:"https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=700&q=80",alt:"Wooden table knives"},
- {id:3,name:"Everyday Wooden Spoons",category:"Spoons",price:18,tag:"Bestseller",image:"https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=700&q=80",alt:"Wooden spoons"},
- {id:4,name:"Wooden Utensil Tray",category:"Trays",price:34,tag:"New",image:"https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=700&q=80",alt:"Wooden cutlery and utensil organizer tray"},
- {id:5,name:"Slim Wooden Forks",category:"Forks",price:16,tag:"",image:"https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=700&q=80",alt:"Wooden forks close up"},
- {id:6,name:"Natural Wooden Knives",category:"Knives",price:17,tag:"",image:"https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=700&q=80",alt:"Natural wooden knives"},
- {id:7,name:"Rounded Wooden Spoons",category:"Spoons",price:19,tag:"",image:"https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=700&q=80",alt:"Rounded wooden spoons"},
- {id:8,name:"Divided Wooden Utensil Tray",category:"Trays",price:39,tag:"Popular",image:"https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=700&q=80",alt:"Divided wooden utensil tray"}
+    {
+        id:1,
+        name:"Wooden Fork Set",
+        category:"Forks",
+        price:18,
+        image:"https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id:2,
+        name:"Wooden Knife Set",
+        category:"Knives",
+        price:20,
+        image:"https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id:3,
+        name:"Wooden Spoon Set",
+        category:"Spoons",
+        price:18,
+        image:"https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id:4,
+        name:"RTH Wooden Utensil Tray",
+        category:"Trays",
+        price:34,
+        image:"https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id:5,
+        name:"Natural Wooden Forks",
+        category:"Forks",
+        price:16,
+        image:"https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id:6,
+        name:"Classic Wooden Knives",
+        category:"Knives",
+        price:17,
+        image:"https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id:7,
+        name:"Rounded Wooden Spoons",
+        category:"Spoons",
+        price:19,
+        image:"https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id:8,
+        name:"Divided Wooden Tray",
+        category:"Trays",
+        price:39,
+        image:"https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=600&q=80"
+    }
 ];
-let activeFilter="All", cart=JSON.parse(localStorage.getItem("hh-cart")||"{}");
-const $=s=>document.querySelector(s), money=n=>"$"+n.toFixed(2);
-function renderProducts(){
- let list=products.filter(p=>(activeFilter==="All"||p.category===activeFilter)&&((p.name+" "+p.category).toLowerCase().includes($("#searchInput").value.toLowerCase())));
- const sort=$("#sortSelect").value;
- if(sort==="low")list.sort((a,b)=>a.price-b.price); if(sort==="high")list.sort((a,b)=>b.price-a.price); if(sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
- $("#products").innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-image"><img src="${p.image}" alt="${p.alt}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:""}<button class="quick-add" data-add="${p.id}">＋ Add to bag</button></div><div class="product-info"><h3 class="product-name">${p.name}</h3><div class="product-meta"><span>${p.category}</span><span class="price">${money(p.price)}</span></div></div></article>`).join(""):`<div class="empty">No pieces found. Try another search.</div>`;
+
+let cart = {};
+let activeFilter = "All";
+
+function renderProducts() {
+    const search = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = products.filter(product => {
+        const categoryMatch =
+            activeFilter === "All" ||
+            product.category === activeFilter;
+
+        const searchMatch =
+            product.name.toLowerCase().includes(search);
+
+        return categoryMatch && searchMatch;
+    });
+
+    document.getElementById("products").innerHTML =
+        filtered.map(product => `
+            <div class="product">
+                <img src="${product.image}" alt="${product.name}">
+                <h3>${product.name}</h3>
+                <p>$${product.price.toFixed(2)}</p>
+                <button onclick="addToCart(${product.id})">
+                    ADD TO BAG
+                </button>
+            </div>
+        `).join("") || "<p>No products found.</p>";
 }
-function saveCart(){localStorage.setItem("hh-cart",JSON.stringify(cart));renderCart()}
-function addToCart(id){cart[id]=(cart[id]||0)+1;saveCart();showToast("Added to your bag")}
-function renderCart(){
- const entries=Object.entries(cart).filter(([id,q])=>q>0);let count=entries.reduce((s,[id,q])=>s+q,0),total=0;
- $("#cartCount").textContent=count;
- $("#cartItems").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id===+id);total+=p.price*q;return `<div class="cart-item"><img src="${p.image}" alt=""><div><h4>${p.name}</h4><small>${money(p.price)}</small><div class="qty"><button data-qty="${id}" data-change="-1" aria-label="Decrease quantity">−</button><span>${q}</span><button data-qty="${id}" data-change="1" aria-label="Increase quantity">＋</button></div></div><button class="remove" data-remove="${id}">Remove</button></div>`}).join(""):`<div class="cart-empty">Your bag is empty.<br>Find your wooden tableware essentials.</div>`;
- $("#subtotal").textContent=money(total);$("#checkout").disabled=!entries.length;$("#checkout").style.opacity=entries.length?1:.5;
+
+function filterProducts(category, button) {
+    activeFilter = category;
+
+    document.querySelectorAll(".filters button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+    renderProducts();
 }
-function showToast(msg){let t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
-function openCart(){ $("#overlay").classList.add("open");$("#cartDrawer").classList.add("open");document.body.style.overflow="hidden"}
-function closeCart(){ $("#overlay").classList.remove("open");$("#cartDrawer").classList.remove("open");document.body.style.overflow=""}
-$("#products").addEventListener("click",e=>{let b=e.target.closest("[data-add]");if(b)addToCart(+b.dataset.add)});
-$("#filters").addEventListener("click",e=>{let b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts()});
-document.querySelectorAll(".category").forEach(c=>c.addEventListener("click",()=>{activeFilter=c.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));renderProducts()}));
-$("#searchInput").addEventListener("input",renderProducts);$("#sortSelect").addEventListener("change",renderProducts);
-$("#searchFocus").addEventListener("click",()=>{document.querySelector("#shop").scrollIntoView();setTimeout(()=>$("#searchInput").focus(),350)});
-$("#openCart").addEventListener("click",openCart);$("#closeCart").addEventListener("click",closeCart);$("#overlay").addEventListener("click",closeCart);
-$("#cartItems").addEventListener("click",e=>{let q=e.target.closest("[data-qty]"),r=e.target.closest("[data-remove]");if(q){let id=q.dataset.qty;cart[id]=(cart[id]||0)+Number(q.dataset.change);if(cart[id]<=0)delete cart[id];saveCart()}if(r){delete cart[r.dataset.remove];saveCart()}});
-$("#checkout").addEventListener("click",()=>showToast("Demo checkout — connect a payment provider to accept orders."));
-$("#newsletterForm").addEventListener("submit",e=>{e.preventDefault();showToast("Thanks for joining our list!");e.target.reset()});
-function demoInfo(topic){event.preventDefault();showToast(topic+" — add your store policy details here.")}
-renderProducts();renderCart();
+
+function addToCart(id) {
+    cart[id] = (cart[id] || 0) + 1;
+    updateCart();
+}
+
+function updateCart() {
+    let count = 0;
+    let total = 0;
+
+    const items = Object.entries(cart);
+
+    document.getElementById("cartItems").innerHTML =
+        items.map(([id, quantity]) => {
+            const product = products.find(p => p.id === Number(id));
+
+            count += quantity;
+            total += product.price * quantity;
+
+            return `
+                <div class="cart-item">
+                    <div>
+                        <strong>${product.name}</strong>
+                        <p>$${product.price.toFixed(2)}</p>
+                        <p>Quantity: ${quantity}</p>
+                    </div>
+
+                    <div>
+                        <button onclick="changeQuantity(${id},-1)">−</button>
+                        <button onclick="changeQuantity(${id},1)">+</button>
+                    </div>
+                </div>
+            `;
+        }).join("") || "<p>Your bag is empty.</p>";
+
+    document.getElementById("cartCount").textContent = count;
+    document.getElementById("total").textContent = total.toFixed(2);
+}
+
+function changeQuantity(id, change) {
+    cart[id] += change;
+
+    if (cart[id] <= 0) {
+        delete cart[id];
+    }
+
+    updateCart();
+}
+
+function toggleCart() {
+    document.getElementById("cart")
+        .classList.toggle("open");
+}
+
+function checkout() {
+    if (Object.keys(cart).length === 0) {
+        alert("Your shopping bag is empty!");
+        return;
+    }
+
+    alert("Welcome to RTH! Connect a payment provider to accept real orders.");
+}
+
+renderProducts();
+updateCart();
 </script>
+
 </body>
 </html>
